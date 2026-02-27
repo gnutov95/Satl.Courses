@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satl.Course - IT-курсы</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d2b55;
+            --secondary: #6c63ff;
+            --accent: #ff6b9d;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --gray: #6c757d;
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .menu-button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .menu-button:hover {
+            background-color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2d2b55 0%, #6c63ff 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.85;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff4d8d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Courses Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .course-header {
+            padding: 20px;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .course-type {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .course-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .course-body {
+            padding: 20px;
+        }
+
+        .course-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .course-link {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .course-link i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .course-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Features Section */
+        .features {
+            background-color: white;
+            padding: 80px 0;
+            margin-bottom: 80px;
+            border-radius: 30px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), #8a84ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 28px;
+        }
+
+        .feature-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .feature-text {
+            color: var(--gray);
+        }
+
+        /* Ratings Section */
+        .ratings {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .star-70 {
+            font-size: 60px;
+            position: relative;
+            display: inline-block;
+            color: #e0e0e0; /* цвет пустой части */
+        }
+        .star-70::after {
+            content: '\f005'; /* код звезды */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%;
+            overflow: hidden;
+            color: #ffc107; /* цвет заполненной части */
+        }
+
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .rating-label {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Contact Form */
+        #questionForm {
+            text-align: center;
+        }
+
+        #questionForm .form-row, #questionForm .form-group, .expert-info {
+            text-align: left;
+        }
+
+        .contact-form-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 80px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .expert-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .expert-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .form-message {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 18px;
+            margin: 20px auto 0;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .contact-form-container {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 0 0 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .features {
+                padding: 50px 0;
+            }
+
+            .ratings {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }/* Анимация */
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== БОЛЬШАЯ МОДАЛКА КУРСА ===== */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-overlay .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: min(95%, 1000px);
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: 25px 30px 15px;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 25px 30px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Контент курса */
+
+        .modal-course-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-description {
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .modal-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .modal-features li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+        }
+
+        .modal-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .modal-enroll-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== МАЛЕНЬКАЯ МОДАЛКА ЗАПИСИ ===== */
+
+
+
+        .enroll-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .enroll-modal-content .modal-close {
+            float: right;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .expert-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .expert-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        /* затемнение фона */
+        .modal {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            animation: fadeIn 0.25s ease;
+        }
+
+        /* окно */
+        .enroll-modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            position: relative;
+            animation: slideUp 0.3s ease;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        /* заголовки */
+        .enroll-modal-content h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+
+        .subtitle {
+            margin: 0 0 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* крестик */
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        /* форма */
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .order-form label {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+            color: #444;
+            gap: 6px;
+        }
+
+        .order-form input {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .order-form input:focus {
+            outline: none;
+            border-color: #4c7cff;
+            box-shadow: 0 0 0 3px rgba(76,124,255,0.15);
+        }
+
+        /* кнопка */
+        .order-form button {
+            margin-top: 8px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4c7cff, #6a5cff);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .order-form button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(76,124,255,0.3);
+        }
+
+        /* анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="#" class="logo">Satl.<span>Courses</span></a>
+
+
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#courses">Каталог курсов</a></li>
+            </ul>
+
+            <button class="menu-button" data-target="contact">Задать вопрос</button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Satl - IT-КУРСЫ</h1>
+        <p class="hero-subtitle">ДЛЯ ТЕХ, КОМУ ВАЖНО РАСТИ!</p>
+        <p class="hero-description">Обучаем языкам программирования и манипулирования данных. Для учеников 8-11 классов, а также студентов 1-2 курсов.</p>
+        <div class="hero-buttons">
+            <a href="#courses" class="btn btn-primary">Перейти в каталог</a>
+            <a href="#contact" class="btn btn-secondary">Задать вопрос</a>
+        </div>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="container" id="courses">
+    <div class="section-title">
+        <h2>Курсы Бесплатные уроки Интенсивы</h2>
+        <p>Выберите подходящий формат обучения для вашего профессионального роста</p>
+    </div>
+
+    <div class="courses-container">
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-type">Платный</div>
+                <h3 class="course-title">Основы Go</h3>
+                <div class="course-date">Старт: 24 апреля</div>
+            </div>
+            <div class="course-body">
+                <p class="course-description">Изучение языка Go с нуля!.</p>
+                <a href="#" class="course-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-type">В разраблотке</div>
+                <h3 class="course-title">Основы SQL</h3>
+                <div class="course-date">Старт: в разработке</div>
+            </div>
+            <div class="course-body">
+                <p class="course-description">Основы SQL. Практические навыки для работы с базами данных.</p>
+                <a href="#" class="course-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-type">В разработке</div>
+                <h3 class="course-title">Продвинутый Go</h3>
+                <div class="course-date">Старт: в разработке</div>
+            </div>
+            <div class="course-body">
+                <p class="course-description">Продвинутые техники программирования на языке Go.</p>
+                <a href="#" class="course-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>НАША ФИШКА — НАУЧИМ С НУЛЯ ЛЮБОГО. И ЗА ЭТО НАС ЛЮБЯТ</h2>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="feature-number">2+ лет</div>
+                <p class="feature-text">опыт разработки каждого спикера</p>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-retweet"></i>
+                </div>
+                <div class="feature-number">3 из 10</div>
+                <p class="feature-text">человек после 1-го курса проходят еще несколько</p>
+            </div>
+        </div>
+
+        <div class="ratings">
+            <div class="rating-item">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="star-70"></i>
+                </div>
+                <div class="rating-number">4.7</div>
+                <div class="rating-label">независимая оценка качества курсов</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form -->
+<section class="container" id="contact">
+    <div class="contact-form-container">
+        <div class="form-header">
+            <h2>ЗАДАТЬ ВОПРОС</h2>
+            <div class="expert-info">
+                <div class="expert-avatar">
+                    <img src="expert.jpg">
+                </div>
+                <div>
+                    <h4>Ответит спикер из Satl.Courses</h4>
+                    <p>Максим Гнутов</p>
+                </div>
+            </div>
+            <p>Пиши, если есть вопрос по курсу или не знаешь, с чего начать – помогу советом. Это бесплатно</p>
+        </div>
+
+        <form id="questionForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Как тебя зовут</label>
+                    <input type="text" id="name" class="form-control" placeholder="Введите ваше имя" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Твой Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Введите ваш email" required>
+                    <small>Сюда придет ответ</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Твой вопрос</label>
+                <textarea id="message" class="form-control form-message" placeholder="Опишите ваш вопрос или ситуацию" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Задать вопрос</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Satl.Courses</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Каталог курсов</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>КУРСЫ</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Основы Go</a></li>
+                    <li><a href="#">Продвинутый Go</a></li>
+                    <li><a href="#">Основы SQL</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>ДРУГОЕ</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                    <li><a href="#">Согласие на обработку персональных данных</a></li>
+                    <li><a href="#">Договор оферты</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Satl.Courses. Все права защищены.</p>
+
+        </div>
+    </div>
+
+</footer>
+<!-- Модальное окно -->
+<div class="modal-overlay" id="courseModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Название курса</h3>
+            <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-course-info">
+                <div class="modal-info-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="modalDuration">3 месяца</span>
+                </div>
+                <div class="modal-info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="modalStartDate">Старт: 24 апреля</span>
+                </div>
+                <div class="modal-info-item">
+                    <i class="fas fa-tag"></i>
+                    <span id="modalType">Платный курс</span>
+                </div>
+            </div>
+
+            <div class="modal-description" id="modalDescription">
+                Полное описание курса будет здесь.
+            </div>
+
+            <h4>Что вы получите:</h4>
+            <ul class="modal-features" id="modalFeatures">
+                <li>Навык 1</li>
+                <li>Навык 2</li>
+                <li>Навык 3</li>
+                <li>Навык 4</li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <div class="modal-price" id="modalPrice">5 900 ₽</div>
+            <button type="button" class="modal-enroll-btn">Записаться на курс</button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<div id="enrollModal" class="modal">
+    <div class="enroll-modal-content">
+        <span class="modal-close" id="enrollClose">&times;</span>
+
+        <h2 id ="titleOrder"> "Запись на курс</h2>
+        <p class="subtitle">Введите данные для записи</p>
+
+        <form class="order-form" method="POST" action="/enroll">
+            <input id="titleOrder2" type="hidden" name="course_name" value="Запись на курс">
+            <label>
+                ФИО
+                <input type="text" name="fullname" placeholder="Иванов Иван Иванович">
+            </label>
+
+            <label>
+                Телефон
+                <input type="tel" name="phone" placeholder="+7 (123) 456-78-90">
+            </label>
+
+            <label>
+                E-mail
+                <input type="email" name= "email"placeholder="example@mail.com">
+            </label>
+
+            <button type="submit">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileMenuBtn.innerHTML = navMenu.classList.contains('active')
+            ? '<i class="fas fa-times"></i>'
+            : '<i class="fas fa-bars"></i>';
+    });
+
+    // Закрытие меню при клике на ссылку
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+
+    // Обработка формы
+    const questionForm = document.getElementById('questionForm');
+
+    // В вашем HTML файле обновите обработчик формы:
+    questionForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        // Валидация полей
+        if (!name || !email || !message) {
+            return alert('Пожалуйста, заполните все поля');
+        }
+
+        // Проверка email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            return alert('Пожалуйста, введите корректный email');
+        }
+
+        const submitBtn = questionForm.querySelector('.submit-btn');
+        const originalText = submitBtn.textContent;
+
+        // Индикатор загрузки
+        submitBtn.textContent = 'Отправка...';
+        submitBtn.disabled = true;
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, message })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                questionForm.reset();
+
+                // Создаём всплывающее уведомление
+                const toast = document.createElement('div');
+                toast.innerHTML = `
+                <div style="
+                    background: linear-gradient(135deg, #2d2b55, #6c63ff);
+                    color: white;
+                    padding: 20px 25px;
+                    border-radius: 12px;
+                    text-align: center;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    display: inline-block;
+                    min-width: 250px;
+                    max-width: 400px;
+                ">
+                    <i class="fas fa-check-circle" style="font-size: 36px; margin-bottom: 10px;"></i>
+                    <h3 style="margin: 0 0 5px 0;">Satl.Courses</h3>
+                    <p style="margin:0; font-size: 14px;">${result.message || 'Ваш вопрос успешно отправлен. Мы свяжемся с вами по email.'}</p>
+                </div>
+            `;
+                toast.style.position = 'fixed';
+                toast.style.top = '-100px'; // Скрываем сверху
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.zIndex = 9999;
+                toast.style.transition = 'top 0.5s ease, opacity 0.5s ease';
+                toast.style.opacity = '0';
+
+                document.body.appendChild(toast);
+
+                // Плавное появление
+                setTimeout(() => {
+                    toast.style.top = '20px';
+                    toast.style.opacity = '1';
+                }, 50);
+
+                // Автоудаление через 5 секунд с анимацией вниз
+                setTimeout(() => {
+                    toast.style.top = '-100px';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 500);
+                }, 5000);
+
+            } else {
+                alert(result.error || 'Произошла ошибка при отправке');
+            }
+
+        } catch (error) {
+            console.error('Ошибка:', error);
+            alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже.');
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+
+
+
+
+    // Плавная прокрутка к разделам
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    document.querySelector('.menu-button[data-target="contact"]').addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+            window.scrollTo({
+                top: contactSection.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    });
+    // Добавьте в конец вашего script тега
+
+    // Данные для курсов
+    const coursesData = {
+        'go-basics': {
+            title: 'Основы Go',
+            description: 'Комплексный курс по изучению языка Go с нуля. Вы освоите основы синтаксиса, структуры данных, работу с функциями и методами, а также научитесь создавать простые приложения. Курс идеально подходит для начинающих программистов.',
+            duration: '3 месяца',
+            startDate: 'Старт: 24 апреля',
+            type: 'Платный курс',
+            price: '5 900 ₽',
+            features: [
+                'Освоите основы синтаксиса Go',
+                'Научитесь работать с типами данных',
+                'Поймете принципы работы с функциями',
+                'Создадите свое первое приложение на Go',
+                'Получите практические задания для закрепления',
+                'Доступ к материалам курса на 6 месяцев'
+            ]
+        },
+        'sql-basics': {
+            title: 'Основы SQL',
+            description: 'Курс по основам работы с базами данных и языком SQL. Вы научитесь создавать и управлять базами данных, выполнять сложные запросы, оптимизировать производительность. Практические задания помогут закрепить полученные знания.',
+            duration: 'В разработке',
+            startDate: 'Старт: в разработке',
+            type: 'В разработке',
+            price: 'Цена уточняется',
+            features: [
+                'Основы реляционных баз данных',
+                'Создание и управление таблицами',
+                'Сложные SELECT запросы',
+                'Оптимизация производительности',
+                'Практические задания с реальными данными',
+                'Подготовка к работе с реальными проектами'
+            ]
+        },
+        'go-advanced': {
+            title: 'Продвинутый Go',
+            description: 'Продвинутый курс для тех, кто уже знаком с основами Go. Вы изучите конкурентное программирование, работу с сетью, создание веб-приложений и микросервисов. На курсе разбираются реальные кейсы из production.',
+            duration: 'В разработке',
+            startDate: 'Старт: в разработке',
+            type: 'В разработке',
+            price: 'Цена уточняется',
+            features: [
+                'Конкурентное программирование (goroutines)',
+                'Создание веб-приложений',
+                'Работа с базами данных в Go',
+                'Разработка микросервисов',
+                'Тестирование и отладка приложений',
+                'Лучшие практики Go разработки'
+            ]
+        }
+    };
+
+    // Элементы модального окна
+    const modal = document.getElementById('courseModal');
+    const modalClose = document.getElementById('modalClose');
+
+    // Функция открытия модального окна
+    function openModal(courseId) {
+        const course = coursesData[courseId];
+
+        if (!course) return;
+
+        // Заполняем данные
+        document.getElementById('modalTitle').textContent = course.title;
+        document.getElementById('modalDescription').textContent = course.description;
+        document.getElementById('modalDuration').textContent = course.duration;
+        document.getElementById('modalStartDate').textContent = course.startDate;
+        document.getElementById('modalType').textContent = course.type;
+        document.getElementById('modalPrice').textContent = course.price;
+
+        // Заполняем список features
+        const featuresList = document.getElementById('modalFeatures');
+        featuresList.innerHTML = '';
+        course.features.forEach(feature => {
+            const li = document.createElement('li');
+            li.textContent = feature;
+            featuresList.appendChild(li);
+        });
+
+        // Показываем модальное окно
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Блокируем скролл страницы
+    }
+
+    // Функция закрытия модального окна
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto'; // Возвращаем скролл
+    }
+
+    // Обработчики событий
+    modalClose.addEventListener('click', closeModal);
+
+    // Закрытие по клику на overlay
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Закрытие по ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    // Обновляем ссылки "Подробнее" в карточках курсов
+    document.addEventListener('DOMContentLoaded', () => {
+        // Добавляем атрибуты для карточек
+        const courseCards = document.querySelectorAll('.course-card');
+
+        courseCards.forEach((card, index) => {
+            const courseLinks = card.querySelectorAll('.course-link');
+            const courseId = index === 0 ? 'go-basics' :
+                index === 1 ? 'sql-basics' : 'go-advanced';
+
+            courseLinks.forEach(link => {
+                link.href = 'javascript:void(0)'; // Убираем стандартный переход
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openModal(courseId);
+                });
+            });
+        });
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+        const enrollBtn = document.querySelector('.modal-enroll-btn');
+        const enrollModal = document.getElementById('enrollModal');
+        const enrollClose = document.getElementById('enrollClose');
+
+        enrollBtn.addEventListener('click', () => {
+            // закрываем модалку курса
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            const courseName = document.getElementById('modalTitle').textContent;
+
+            const enrollTitle = document.getElementById('titleOrder');
+            if (enrollTitle) {
+                enrollTitle.textContent = 'Запись на курс: ' + courseName;
+            }
+            const enrollTitle2 = document.getElementById('titleOrder2');
+            if (enrollTitle2) {
+                enrollTitle2.value = courseName;
+            }
+
+
+            // открываем модалку записи
+            enrollModal.style.display = 'flex';
+        });
+
+        enrollClose.addEventListener('click', () => {
+            enrollModal.style.display = 'none';
+        });
+
+        enrollModal.addEventListener('click', (e) => {
+            if (e.target === enrollModal) {
+                enrollModal.style.display = 'none';
+            }
+        });
+    });
+
+</script>
+
+
+</body>
+</html>

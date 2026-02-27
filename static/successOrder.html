@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Заявка отправлена</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-container {
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            animation: bounceIn 0.6s;
+        }
+
+        .checkmark {
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            animation: fadeIn 0.5s 0.3s both;
+        }
+
+        .success-title {
+            font-size: 28px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: slideUp 0.5s 0.1s both;
+        }
+
+        .success-subtitle {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 25px;
+            animation: slideUp 0.5s 0.2s both;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .info-card {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+            animation: slideUp 0.5s 0.3s both;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .info-label {
+            flex: 0 0 100px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #333;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .success-message {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: slideUp 0.5s 0.4s both;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            animation: slideUp 0.5s 0.5s both;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e4e4e4;
+            transform: translateY(-2px);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            .success-card {
+                padding: 25px;
+            }
+
+            .success-title {
+                font-size: 24px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .info-row {
+                flex-direction: column;
+            }
+
+            .info-label {
+                margin-bottom: 3px;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+<div class="success-container">
+    <div class="success-card">
+        <div class="success-icon">
+            <span class="checkmark">✓</span>
+        </div>
+
+        <h1 class="success-title">Спасибо за заявку!</h1>
+
+        <p class="success-subtitle">Здравствуйте, <span class="highlight" id="userName">{{.Name}}</span>!</p>
+
+        <div class="info-card">
+            <div class="info-row">
+                <span class="info-label">Курс:</span>
+                <span class="info-value" id="courseName">{{.CourseName}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Телефон:</span>
+                <span class="info-value" id="userPhone">{{.Phone}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value" id="userEmail">{{.Email}}</span>
+            </div>
+        </div>
+
+        <p class="success-message">
+            Мы получили вашу заявку и свяжемся с вами в ближайшее время.<br>
+            Наш менеджер уже спешит ответить вам.
+        </p>
+
+        <div class="actions">
+            <a href="/" class="btn btn-primary">Вернуться на главную</a>
+
+        </div>
+    </div>
+</div>
+
+<script >document.addEventListener('DOMContentLoaded', function() {
+    // Закрываем модальное окно с формой, если оно открыто
+    if (window.opener) {
+        try {
+            const modal = window.opener.document.getElementById('enrollModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        } catch (e) {
+            console.log('Не удалось закрыть модальное окно');
+        }
+    }
+
+    // Добавляем анимацию при наведении на карточку
+    const card = document.querySelector('.success-card');
+    if (card) {
+        card.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const angleX = (y - centerY) / 20;
+            const angleY = (centerX - x) / 20;
+
+            this.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+    }
+});
+</script>
+</body>
+</html>
